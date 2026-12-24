@@ -1,0 +1,305 @@
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 60;
+  width: var(--sidebar-w);
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  border-right: 1px solid var(--border);
+  transition: width var(--dur-3) var(--ease), transform var(--dur-3) var(--ease);
+}
+
+.brandRow {
+  height: var(--topbar-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.mobileClose {
+  display: none;
+  width: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  color: var(--t2);
+}
+
+.mobileClose:hover {
+  background: var(--bg4);
+  color: var(--t1);
+}
+
+.nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.groupLabel {
+  padding: 0 10px 8px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--t3);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: opacity var(--dur-2) var(--ease);
+}
+
+.list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--t2);
+  white-space: nowrap;
+  transition: background var(--dur-2) var(--ease), color var(--dur-2) var(--ease);
+}
+
+.item::before {
+  content: '';
+  position: absolute;
+  left: -12px;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--accent);
+  transform: scaleY(0);
+  transition: transform var(--dur-3) var(--ease);
+}
+
+.item:hover {
+  background: var(--bg3);
+  color: var(--t1);
+}
+
+.active {
+  background: var(--bg4);
+  color: var(--t1);
+}
+
+.active::before {
+  transform: scaleY(1);
+}
+
+.icon {
+  flex-shrink: 0;
+  color: var(--t3);
+  transition: color var(--dur-2) var(--ease);
+}
+
+.item:hover .icon {
+  color: var(--t2);
+}
+
+.active .icon {
+  color: var(--accent);
+}
+
+.label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: opacity var(--dur-2) var(--ease);
+}
+
+.footer {
+  padding: 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.networkCard {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.netDot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  margin-left: 2px;
+  border-radius: 50%;
+  background: var(--accent2);
+  box-shadow: 0 0 0 3px var(--accent2-dim);
+}
+
+.netText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.netTitle {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--t1);
+}
+
+.netSub {
+  font-size: 11px;
+  color: var(--t3);
+}
+
+.collapseBtn {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--t3);
+  white-space: nowrap;
+  transition: background var(--dur-2) var(--ease), color var(--dur-2) var(--ease);
+}
+
+.collapseBtn:hover {
+  background: var(--bg3);
+  color: var(--t1);
+}
+
+/* ── Collapsed rail ─────────────────────────────────────── */
+.collapsed {
+  width: var(--sidebar-w-collapsed);
+}
+
+.collapsed .brandRow {
+  padding: 0;
+  justify-content: center;
+}
+
+.collapsed .groupLabel {
+  opacity: 0;
+  height: 1px;
+  padding: 0;
+  margin: 0 10px 8px;
+  background: var(--border);
+}
+
+.collapsed .item,
+.collapsed .collapseBtn {
+  justify-content: center;
+  padding: 0;
+}
+
+.collapsed .label,
+.collapsed .netText {
+  display: none;
+}
+
+.collapsed .networkCard {
+  justify-content: center;
+  padding: 10px 0;
+}
+
+.collapsed .netDot {
+  margin: 0;
+}
+
+/* ── Mobile drawer ──────────────────────────────────────── */
+.scrim {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .sidebar,
+  .collapsed {
+    width: min(300px, 86vw);
+    transform: translateX(-100%);
+    box-shadow: var(--shadow-pop);
+  }
+
+  .mobileOpen {
+    transform: translateX(0);
+  }
+
+  .collapsed .brandRow {
+    padding: 0 18px;
+    justify-content: space-between;
+  }
+
+  .collapsed .groupLabel {
+    opacity: 1;
+    height: auto;
+    padding: 0 10px 8px;
+    margin: 0;
+    background: none;
+  }
+
+  .collapsed .item {
+    justify-content: flex-start;
+    padding: 0 10px;
+  }
+
+  .collapsed .label,
+  .collapsed .netText {
+    display: inline;
+  }
+
+  .collapsed .netText {
+    display: flex;
+  }
+
+  .item {
+    height: 42px;
+    font-size: 14.5px;
+  }
+
+  .mobileClose {
+    display: inline-flex;
+  }
+
+  .collapseBtn {
+    display: none;
+  }
+
+  .scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    background: var(--scrim);
+    backdrop-filter: blur(2px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--dur-3) var(--ease);
+  }
+
+  .scrimOpen {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
