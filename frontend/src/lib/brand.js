@@ -11,7 +11,7 @@ export const BRAND_DESCRIPTION =
 // The SPL mint used by the Solana program is unchanged; this label must match
 // what operators see in their wallets. Update here once the on-chain token
 // metadata is renamed.
-export const TOKEN_SYMBOL = 'BREEZO'
+export const TOKEN_SYMBOL = 'BYU'
 
-export const SOCIAL_X_URL = 'https://twitter.com/breezo_network'
-export const SOCIAL_X_HANDLE = '@breezo_network'
+export const SOCIAL_X_URL = 'https://twitter.com/BYU_network'
+export const SOCIAL_X_HANDLE = '@BYU_network'

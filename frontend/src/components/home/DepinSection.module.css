@@ -1,0 +1,121 @@
+.section {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 96px var(--page-pad) 0;
+}
+
+.sectionHeader {
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.layerGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--border);
+  overflow: hidden;
+}
+
+.layerCard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 28px;
+  background: var(--bg3);
+  transition: background var(--dur-2) var(--ease);
+}
+
+.layerCard:hover {
+  background: var(--bg4);
+}
+
+.layerTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.layerStep {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--t3);
+}
+
+.layerIcon {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--accent-line);
+  background: var(--accent-dim);
+  color: var(--accent);
+}
+
+.layerTitle {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.layerDesc {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--t2);
+}
+
+.layerTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+/* Retained for the (currently disabled) token orbit block */
+.bottomGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+.orbitWrap { border-radius: var(--radius-lg); border: 1px solid var(--border); background: var(--bg3); padding: 16px; }
+.orbitCanvas { width: 100%; height: 300px; }
+.orbitCaption { margin-top: 8px; font-size: 12px; color: var(--t3); text-align: center; }
+.rightPanel { display: flex; flex-direction: column; gap: 16px; }
+.rewardFormula, .whyNow { padding: 20px; border-radius: var(--radius-lg); border: 1px solid var(--border); background: var(--bg3); }
+.formulaLabel { margin-bottom: 10px; font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: var(--track-label); color: var(--t3); }
+.formulaCode { font-family: var(--mono); font-size: 14px; color: var(--accent); }
+.whyRow { display: flex; align-items: center; gap: 10px; padding: 6px 0; font-size: 14px; color: var(--t2); }
+.greenDot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+
+@media (max-width: 960px) {
+  .layerGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bottomGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .section {
+    padding-top: 64px;
+  }
+
+  .sectionHeader {
+    text-align: left;
+  }
+
+  .sectionHeader h2,
+  .sectionHeader p {
+    text-align: left;
+    margin-left: 0;
+  }
+
+  .layerCard {
+    padding: 22px;
+  }
+}

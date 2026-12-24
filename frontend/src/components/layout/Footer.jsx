@@ -41,7 +41,7 @@ export default function Footer() {
             <ul>
               <li><Link to="/about">About</Link></li>
               <li><Link to="/contact">Contact</Link></li>
-              <li><a href="https://twitter.com/breezonetwork" target="_blank" rel="noreferrer">Twitter / X</a></li>
+              <li><a href="https://twitter.com/BYUnetwork" target="_blank" rel="noreferrer">Twitter / X</a></li>
             </ul>
           </div>
         </div>

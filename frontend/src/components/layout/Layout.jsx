@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import Navbar from './Navbar'
@@ -9,51 +10,45 @@ import { ROUTE_META } from './navConfig'
 import { BRAND_NAME } from '../../lib/brand'
 import styles from './Layout.module.css'
 
-const COLLAPSE_KEY = 'baayu-sidebar-collapsed'
 const BARE_ROUTES = new Set(['/login', '/signup'])
 
-function readCollapsed() {
-  try {
-    return window.localStorage.getItem(COLLAPSE_KEY) === '1'
-  } catch {
-    return false
-  }
-}
-
 export default function Layout({ children }) {
-  const location = useLocation()
-  const { pathname } = location
+  const { pathname } = useLocation()
+
   const hideFooter = pathname === '/map'
   const isBare = BARE_ROUTES.has(pathname)
   const isFullBleed = pathname === '/map'
 
-  const [collapsed, setCollapsed] = useState(readCollapsed)
+  const [collapsed, setCollapsed] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
 
   useEffect(() => {
     setMobileOpen(false)
-  }, [location])
-
-  useEffect(() => {
-    const meta = ROUTE_META[pathname]
-    document.title = meta && pathname !== '/'
-      ? `${meta.title} · ${BRAND_NAME}`
-      : `${BRAND_NAME} — Decentralized Environmental Intelligence`
   }, [pathname])
 
   useEffect(() => {
-    if (!mobileOpen) return undefined
-    const onKey = (e) => { if (e.key === 'Escape') setMobileOpen(false) }
+    const meta = ROUTE_META[pathname]
+
+    document.title =
+      meta && pathname !== '/'
+        ? `${meta.title} · ${BRAND_NAME}`
+        : `${BRAND_NAME} — Decentralized Environmental Intelligence`
+  }, [pathname])
+
+  useEffect(() => {
+    if (!mobileOpen) return
+
+    const onKey = (e) => {
+      if (e.key === 'Escape') setMobileOpen(false)
+    }
+
     window.addEventListener('keydown', onKey)
+
     return () => window.removeEventListener('keydown', onKey)
   }, [mobileOpen])
 
   const toggleCollapsed = () => {
-    setCollapsed((prev) => {
-      const next = !prev
-      try { window.localStorage.setItem(COLLAPSE_KEY, next ? '1' : '0') } catch { /* storage unavailable */ }
-      return next
-    })
+    setCollapsed((prev) => !prev)
   }
 
   if (isBare) {
@@ -76,11 +71,13 @@ export default function Layout({ children }) {
 
       <div className={styles.main}>
         <Navbar onOpenMenu={() => setMobileOpen(true)} />
+
         <main className={`${styles.content} ${isFullBleed ? styles.fullBleed : ''}`}>
           <div key={pathname} className={styles.routeFade}>
             {children}
           </div>
         </main>
+
         {!hideFooter && <Footer />}
       </div>
 
