@@ -1,0 +1,286 @@
+.page {
+  background: var(--bg);
+  min-height: 100vh;
+  color: var(--t1);
+  overflow-x: hidden;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 70vh;
+  padding: 100px 5%;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.heroBg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      circle at 20% 30%,
+      rgba(184, 243, 107, 0.15),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 80% 70%,
+      rgba(85, 214, 160, 0.08),
+      transparent 35%
+    );
+}
+
+.heroInner {
+  position: relative;
+  z-index: 2;
+  max-width: 760px;
+}
+
+.heroBadge {
+  width: fit-content;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  margin-bottom: 20px;
+}
+
+.heroTitle {
+  font-size: clamp(42px, 6vw, 82px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -3px;
+}
+
+.sky {
+  color: #B8F36B;
+}
+
+.heroDesc {
+  margin-top: 24px;
+  max-width: 620px;
+  line-height: 1.8;
+  color: var(--t2);
+  font-size: 16px;
+}
+
+/* BUTTONS */
+
+.ctaBtns {
+  display: flex;
+  gap: 14px;
+  margin-top: 34px;
+  flex-wrap: wrap;
+}
+
+.btnSky {
+  border: none;
+  background: #B8F36B;
+  color: var(--accent-ink);
+  padding: 14px 28px;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.btnSky:hover {
+  transform: translateY(-2px);
+}
+
+.btnGhost {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--t1);
+  padding: 14px 28px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+/* SECTION */
+
+.section {
+  padding: 40px 5%;
+}
+
+/* STATS */
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(220px, 1fr)
+  );
+  gap: 18px;
+}
+
+.statCard {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  padding: 24px;
+  border-radius: 20px;
+  backdrop-filter: blur(12px);
+}
+
+.statCard span {
+  color: var(--t2);
+  font-size: 13px;
+}
+
+.statCard h2 {
+  margin-top: 12px;
+  font-size: 42px;
+}
+
+/* NODES */
+
+.nodeGrid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(320px, 1fr)
+  );
+  gap: 20px;
+}
+
+.nodeCard {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 24px;
+  backdrop-filter: blur(12px);
+  transition: 0.25s;
+}
+
+.nodeCard:hover {
+  transform: translateY(-4px);
+  border-color: rgba(184, 243, 107,0.3);
+}
+
+.nodeTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nodeId {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.nodeRegion {
+  margin-top: 4px;
+  color: var(--t2);
+  font-size: 14px;
+}
+
+.online,
+.offline {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+
+.online {
+  background: #55D6A0;
+  box-shadow: 0 0 18px #55D6A0;
+}
+
+.offline {
+  background: #F07167;
+}
+
+.metricsGrid {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 12px;
+}
+
+.metric {
+  background: var(--bg3);
+  padding: 14px;
+  border-radius: 14px;
+  font-size: 14px;
+}
+
+/* LOGS */
+
+.logs {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 24px;
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.logsTitle {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.log {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--t2);
+  font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .hero {
+    min-height: auto;
+    padding-top: 140px;
+  }
+
+  .heroTitle {
+    font-size: 52px;
+  }
+
+  .metricsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+.nodeBtns {
+  display: flex;
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.nodeStartBtn,
+.nodeStopBtn {
+  flex: 1;
+  border: none;
+  padding: 10px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.nodeStartBtn {
+  background: #A3E055;
+  color: var(--t1);
+}
+
+.nodeStartBtn:hover {
+  opacity: 0.9;
+}
+
+.nodeStopBtn {
+  background: #F07167;
+  color: var(--t1);
+}
+
+.nodeStopBtn:hover {
+  opacity: 0.9;
+}
+
+.nodeStartBtn:disabled,
+.nodeStopBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
