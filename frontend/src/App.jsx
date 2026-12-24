@@ -6,12 +6,14 @@ import ContactPage from "./pages/ContactPage"
 import LoginPage from "./pages/LoginPage";
 import SignupPage from "./pages/SignupPage"
 import IOTSimulator from "./pages/IOTSimulator";
+import DashboardPage from "./pages/DashboardPage";
 
 function App(){
   return (
   <Layout>
   <Routes>
     <Route path="/" element={<HomePage />} />
+      <Route path="/dashboard" element={<DashboardPage />} />
     <Route path="/about" element={<AboutPage />} />
     <Route path="/contact" element={<ContactPage/>} />
   <Route path="/login" element={<LoginPage/>} />
