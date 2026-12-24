@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import Logo from './Logo'
-import { BRAND_NAME } from '../../lib/brand'
+import {BRAND_NAME} from '../../lib/constants'
 import styles from './Footer.module.css'
 
 export default function Footer() {
