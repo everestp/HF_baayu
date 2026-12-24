@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#080D0C" />
+    <script>
+      // Apply the saved colour theme before first paint (dark by default)
+      (function () {
+        var t = 'dark';
+        try { var s = localStorage.getItem('baayu-theme'); if (s === 'light' || s === 'dark') t = s; } catch (e) {}
+        document.documentElement.dataset.theme = t;
+        document.documentElement.style.colorScheme = t;
+        if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#F5F7F3');
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BAAYU.XYZ — Decentralized Environmental Intelligence</title>
+    <meta name="description" content="BAAYU.XYZ is a decentralized environmental intelligence network powered by community-operated air-quality monitoring devices. Real-time, hyperlocal air data on Solana." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
