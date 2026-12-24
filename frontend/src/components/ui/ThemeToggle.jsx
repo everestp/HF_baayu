@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Moon, Sun } from 'lucide-react'
-import { applyTheme, readTheme, toggleTheme, THEME_EVENT, THEME_STORAGE_KEY } from '../lib/theme'
+import { applyTheme, readTheme, toggleTheme, THEME_EVENT, THEME_STORAGE_KEY } from '../../lib/theme'
 import styles from './ThemeToggle.module.css'
 
 export default function ThemeToggle({ className = '' }) {

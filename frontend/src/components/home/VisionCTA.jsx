@@ -1,6 +1,12 @@
 import { useNavigate } from 'react-router-dom'
 import { useScrollReveal } from '../../hooks/useScrollReveal'
-import { RevealWrapper, SectionLabel, SectionTitle, SolanaTag } from '../ui/UI'
+// import { RevealWrapper, SectionLabel, SectionTitle, SolanaTag } from '../ui/UI'
+import {
+  RevealWrapper,
+  SectionLabel,
+  SectionTitle,
+  SolanaTag
+} from "../ui/UI";
 import { MapPinned, Eye, Coins, ArrowRight } from 'lucide-react'
 import { BRAND_SHORT, TOKEN_SYMBOL } from '../../lib/brand'
 import styles from './VisionCTA.module.css'
