@@ -1,4 +1,4 @@
-import Navbar from "../components/layout/layout";
+import Navbar from "../components/layout/Layout";
 function HomePage(){
 <>
 <h1>this is homePage</h1>

@@ -1,11 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { ChevronDown, LogIn, LogOut, LayoutDashboard, Menu } from "lucide-react";
-import {
-  clearTokenSession,
-  readTokenSession,
-  TOKEN_SESSION_EVENT,
-} from "../../lib/tokenization";
+
 
 import { WalletMultiButton } from "@solana/wallet-adapter-react-ui";
 

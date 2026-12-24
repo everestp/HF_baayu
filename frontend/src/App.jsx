@@ -1,4 +1,4 @@
-import Layout from "./components/layout/layout";
+import Layout from "./components/layout/Layout";
 import {Routes, Route} from "react-router-dom";
 import HomePage from "./pages/HomePage";
 

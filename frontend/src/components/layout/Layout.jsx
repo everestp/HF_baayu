@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import Navbar from './Navbar'
-import ThemeToggle from '../ui/ThemeToggle'
+import ThemeToggle from '../../ui/ThemeToggle'
 import Footer from './Footer'
 import Sidebar from './Sidebar'
 import MobileTabBar from './MobileTabBar'
