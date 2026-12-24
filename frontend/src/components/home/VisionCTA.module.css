@@ -1,0 +1,178 @@
+.visionSection {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 96px var(--page-pad) 0;
+}
+
+.visionInner {
+  text-align: center;
+}
+
+.visionGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 40px;
+  text-align: left;
+}
+
+.visionCard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--bg3);
+  transition: border-color var(--dur-2) var(--ease), transform var(--dur-2) var(--ease);
+}
+
+.visionCard:hover {
+  border-color: var(--border2);
+  transform: translateY(-2px);
+}
+
+.highlighted {
+  background:
+    linear-gradient(180deg, rgba(184, 243, 107, 0.035) 0%, transparent 60%),
+    var(--bg3);
+}
+
+.visionIcon {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg4);
+  border: 1px solid var(--border2);
+  color: var(--accent);
+}
+
+.visionTitle {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.visionDesc {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--t2);
+}
+
+/* ── CTA ────────────────────────────────────────────────── */
+.ctaSection {
+  position: relative;
+  max-width: var(--content-max);
+  margin: 96px auto 0;
+  padding: 0 var(--page-pad);
+}
+
+.ctaBg {
+  display: none;
+}
+
+.ctaInner {
+  position: relative;
+  padding: 64px 48px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border2);
+  background:
+    radial-gradient(60% 90% at 100% 100%, rgba(184, 243, 107, 0.10) 0%, transparent 60%),
+    radial-gradient(40% 60% at 0% 0%, rgba(85, 214, 160, 0.06) 0%, transparent 60%),
+    var(--bg3);
+  overflow: hidden;
+}
+
+.ctaTitle {
+  max-width: 640px;
+  font-size: var(--fs-3xl);
+  font-weight: 600;
+  letter-spacing: var(--track-tight);
+  line-height: 1.08;
+}
+
+.ctaDesc {
+  max-width: 520px;
+  margin-top: 16px;
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--t2);
+}
+
+.ctaBtns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.btnSky,
+.btnGhost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: var(--radius-sm);
+  font-size: 14.5px;
+  font-weight: 600;
+  transition: background var(--dur-2) var(--ease), border-color var(--dur-2) var(--ease);
+}
+
+.btnSky {
+  background: var(--accent-fill);
+  color: var(--accent-ink);
+}
+
+.btnSky:hover {
+  background: var(--accent-fill-hover);
+}
+
+.btnGhost {
+  border: 1px solid var(--border2);
+  background: var(--bg2);
+  color: var(--t1);
+}
+
+.btnGhost:hover {
+  border-color: var(--border3);
+  background: var(--bg4);
+}
+
+.solanaRow {
+  margin-top: 20px;
+}
+
+@media (max-width: 960px) {
+  .visionGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .visionSection {
+    padding-top: 64px;
+  }
+
+  .visionInner,
+  .visionInner h2 {
+    text-align: left;
+    margin-left: 0;
+  }
+
+  .ctaSection {
+    margin-top: 64px;
+  }
+
+  .ctaInner {
+    padding: 36px 22px;
+  }
+
+  .ctaBtns > * {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}

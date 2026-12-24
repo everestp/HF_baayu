@@ -6,7 +6,7 @@ import {
   SectionTitle,
   SectionSubtitle,
   MonoTag,
-} from '../ui/UI'
+} from '../../ui/UI'
 import { Radio, Workflow, Coins } from 'lucide-react'
 import { BRAND_SHORT } from '../../lib/brand'
 import styles from './DepinSection.module.css'
