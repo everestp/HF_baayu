@@ -1,0 +1,216 @@
+.card {
+  --aqi: var(--accent2);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 100%;
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background:
+    radial-gradient(120% 80% at 0% 0%, color-mix(in srgb, var(--aqi) 9%, transparent) 0%, transparent 60%),
+    var(--bg3);
+  box-shadow: var(--shadow-1);
+  overflow: hidden;
+}
+
+.cardEmpty {
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 320px;
+  text-align: center;
+  background: var(--bg3);
+}
+
+.emptyIcon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 6px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border2);
+  background: var(--bg2);
+  color: var(--t2);
+}
+
+.emptyTitle {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.emptyState {
+  font-size: 13.5px;
+  color: var(--t3);
+}
+
+.top {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.nodeMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cityLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--t1);
+}
+
+.cityLabel svg {
+  color: var(--t3);
+  flex-shrink: 0;
+}
+
+.nodeId {
+  padding: 3px 8px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border);
+  background: var(--bg2);
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--t2);
+  white-space: nowrap;
+}
+
+.readout {
+  display: flex;
+  align-items: flex-end;
+  gap: 18px;
+}
+
+.bigNum {
+  font-size: clamp(72px, 8vw, 104px);
+  font-weight: 600;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+  color: color-mix(in srgb, var(--aqi), #000 var(--data-shade));
+}
+
+.readoutMeta {
+  padding-bottom: 6px;
+}
+
+.statusLabel {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: color-mix(in srgb, var(--aqi), #000 var(--data-shade));
+}
+
+.unit {
+  margin-top: 4px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--t3);
+}
+
+.scaleWrap {
+  position: relative;
+  padding-top: 4px;
+}
+
+.scale {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 3px;
+}
+
+.scaleSegment {
+  height: 6px;
+  border-radius: 2px;
+  transition: opacity var(--dur-3) var(--ease);
+}
+
+.scaleMarker {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  height: 14px;
+  margin-left: -1px;
+  border-radius: 2px;
+  background: var(--t1);
+  box-shadow: 0 0 0 2px var(--bg3);
+  transition: left var(--dur-3) var(--ease);
+}
+
+.scaleTicks {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--t3);
+}
+
+.insights {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cigRow,
+.healthTip {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--bg2);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--t2);
+}
+
+.cigIcon {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-xs);
+  background: color-mix(in srgb, var(--aqi) 14%, transparent);
+  color: color-mix(in srgb, var(--aqi), #000 var(--data-shade));
+}
+
+.cigText {
+  align-self: center;
+}
+
+.cigText strong {
+  color: color-mix(in srgb, var(--aqi), #000 var(--data-shade));
+  font-weight: 600;
+}
+
+.healthTip strong {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--t1);
+}
+
+.adviceText {
+  color: var(--t2);
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: 18px;
+  }
+}
