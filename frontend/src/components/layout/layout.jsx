@@ -1,58 +1,90 @@
+import { useEffect, useState } from 'react'
+import { useLocation } from 'react-router-dom'
+import Navbar from './Navbar'
+import ThemeToggle from '../ui/ThemeToggle'
+import Footer from './Footer'
+import Sidebar from './Sidebar'
+import MobileTabBar from './MobileTabBar'
+import { ROUTE_META } from './navConfig'
+import { BRAND_NAME } from '../../lib/brand'
+import styles from './Layout.module.css'
 
-import { useState, useEffect } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom'
-import {
-  ChevronDown,
-  LogIn,
-  Menu,
-} from 'lucide-react'
+const COLLAPSE_KEY = 'baayu-sidebar-collapsed'
+const BARE_ROUTES = new Set(['/login', '/signup'])
 
-import styles from './Navbar.module.css'
+function readCollapsed() {
+  try {
+    return window.localStorage.getItem(COLLAPSE_KEY) === '1'
+  } catch {
+    return false
+  }
+}
 
-export default function Navbar({ onOpenMenu }) {
-  const [scrolled, setScrolled] = useState(false)
-
+export default function Layout({ children }) {
   const location = useLocation()
-  const navigate = useNavigate()
+  const { pathname } = location
+  const hideFooter = pathname === '/map'
+  const isBare = BARE_ROUTES.has(pathname)
+  const isFullBleed = pathname === '/map'
+
+  const [collapsed, setCollapsed] = useState(readCollapsed)
+  const [mobileOpen, setMobileOpen] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8)
+    setMobileOpen(false)
+  }, [location])
 
-    window.addEventListener('scroll', onScroll)
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+  useEffect(() => {
+    const meta = ROUTE_META[pathname]
+    document.title = meta && pathname !== '/'
+      ? `${meta.title} · ${BRAND_NAME}`
+      : `${BRAND_NAME} — Decentralized Environmental Intelligence`
+  }, [pathname])
+
+  useEffect(() => {
+    if (!mobileOpen) return undefined
+    const onKey = (e) => { if (e.key === 'Escape') setMobileOpen(false) }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [mobileOpen])
+
+  const toggleCollapsed = () => {
+    setCollapsed((prev) => {
+      const next = !prev
+      try { window.localStorage.setItem(COLLAPSE_KEY, next ? '1' : '0') } catch { /* storage unavailable */ }
+      return next
+    })
+  }
+
+  if (isBare) {
+    return (
+      <main className={styles.bare}>
+        <ThemeToggle className={styles.bareToggle} />
+        {children}
+      </main>
+    )
+  }
 
   return (
-    <header className={`${styles.bar} ${scrolled ? styles.scrolled : ''}`}>
-      <div className={styles.left}>
-        <button
-          type="button"
-          className={styles.menuBtn}
-          onClick={onOpenMenu}
-          aria-label="Open navigation"
-        >
-          <Menu size={20} />
-        </button>
+    <div className={`${styles.shell} ${collapsed ? styles.shellCollapsed : ''}`}>
+      <Sidebar
+        collapsed={collapsed}
+        onToggleCollapsed={toggleCollapsed}
+        mobileOpen={mobileOpen}
+        onCloseMobile={() => setMobileOpen(false)}
+      />
 
-        <div className={styles.crumbs}>
-          <span className={styles.crumbTitle}>
-            {location.pathname === '/'
-              ? 'Home'
-              : location.pathname.split('/').filter(Boolean).pop()}
-          </span>
-        </div>
+      <div className={styles.main}>
+        <Navbar onOpenMenu={() => setMobileOpen(true)} />
+        <main className={`${styles.content} ${isFullBleed ? styles.fullBleed : ''}`}>
+          <div key={pathname} className={styles.routeFade}>
+            {children}
+          </div>
+        </main>
+        {!hideFooter && <Footer />}
       </div>
 
-      <div className={styles.right}>
-        <button
-          className={styles.ctaBtn}
-          onClick={() => navigate('/login')}
-          type="button"
-        >
-          <LogIn size={15} />
-          <span>Login</span>
-        </button>
-      </div>
-    </header>
+      <MobileTabBar onOpenMenu={() => setMobileOpen(true)} />
+    </div>
   )
 }
