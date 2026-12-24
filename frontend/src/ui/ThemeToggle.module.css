@@ -1,0 +1,42 @@
+.toggle {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border2);
+  background: var(--bg2);
+  color: var(--t2);
+  overflow: hidden;
+  transition: background var(--dur-2) var(--ease), border-color var(--dur-2) var(--ease), color var(--dur-2) var(--ease);
+}
+
+.toggle:hover {
+  background: var(--bg4);
+  border-color: var(--border3);
+  color: var(--t1);
+}
+
+.toggle:active {
+  transform: translateY(1px);
+}
+
+.icon {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transition: transform var(--dur-3) var(--ease), opacity var(--dur-2) var(--ease);
+}
+
+.iconOn {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+.iconOff {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.6);
+}
