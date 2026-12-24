@@ -6,7 +6,7 @@ import { ChevronDown, LogIn, LogOut, LayoutDashboard, Menu } from "lucide-react"
 import { WalletMultiButton } from "@solana/wallet-adapter-react-ui";
 
 import Logo from "./Logo";
-import ThemeToggle from "../ui/ThemeToggle";
+import ThemeToggle from "../../ui/ThemeToggle";
 import { ROUTE_META } from "./navConfig";
 import styles from "./Navbar.module.css";
 
