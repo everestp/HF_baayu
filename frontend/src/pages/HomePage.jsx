@@ -1,8 +1,8 @@
-import Navbar from "../components/layout/Layout";
+
+import Navbar from "../components/layout/Navbar";
 function HomePage(){
 <>
-<h1>this is homePage</h1>
-<Navbar/>
+<Hero/>
 </>
 }
 export default HomePage
