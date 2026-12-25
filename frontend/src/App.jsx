@@ -7,7 +7,7 @@ import LoginPage from "./pages/LoginPage";
 import SignupPage from "./pages/SignupPage"
 import IOTSimulator from "./pages/IOTSimulator";
 import DashboardPage from "./pages/DashboardPage";
-import APIDocsPage from "./pages/ApiDocsPage";
+import ApiDocsPage from "./pages/ApiDocsPage";
 
 function App(){
   return (
