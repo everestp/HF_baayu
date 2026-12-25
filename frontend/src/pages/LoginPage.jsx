@@ -1,8 +1,9 @@
 
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 import Logo from "../components/layout/Logo";
+import { signIn } from "../api/auth";
 import styles from "./AuthPage.module.css";
 
 function SignalCard({ label, value, note }) {
@@ -22,6 +23,8 @@ export default function LoginPage() {
   });
 
   const [message, setMessage] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const navigate = useNavigate();
 
   function handleChange(e) {
     const { name, value } = e.target;
@@ -34,11 +37,18 @@ export default function LoginPage() {
     setMessage("");
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
-
-    // Frontend-only demonstration.
-    setMessage("Login functionality is currently unavailable.");
+    setIsSubmitting(true);
+    setMessage("");
+    try {
+      await signIn(form);
+      navigate("/dashboard", { replace: true });
+    } catch (error) {
+      setMessage(error.message);
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -129,8 +139,9 @@ export default function LoginPage() {
             <button
               className={styles.primaryBtn}
               type="submit"
+              disabled={isSubmitting}
             >
-              Login
+              {isSubmitting ? "Signing in..." : "Login"}
             </button>
           </form>
 

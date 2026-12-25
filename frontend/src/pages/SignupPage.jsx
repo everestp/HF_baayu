@@ -1,8 +1,9 @@
 
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 import Logo from "../components/layout/Logo";
+import { signUp } from "../api/auth";
 import styles from "./AuthPage.module.css";
 
 function SignalCard({ label, value, note }) {
@@ -24,6 +25,8 @@ export default function SignupPage() {
   });
 
   const [message, setMessage] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const navigate = useNavigate();
 
   function handleChange(e) {
     const { name, value } = e.target;
@@ -36,11 +39,18 @@ export default function SignupPage() {
     setMessage("");
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
-
-    // Frontend-only demonstration.
-    setMessage("Account registration is currently unavailable.");
+    setIsSubmitting(true);
+    setMessage("");
+    try {
+      await signUp(form);
+      navigate("/dashboard", { replace: true });
+    } catch (error) {
+      setMessage(error.message);
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -155,8 +165,9 @@ export default function SignupPage() {
             <button
               className={styles.primaryBtn}
               type="submit"
+              disabled={isSubmitting}
             >
-              Sign up
+              {isSubmitting ? "Creating account..." : "Sign up"}
             </button>
           </form>
 

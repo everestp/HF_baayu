@@ -2,6 +2,7 @@
 import express, { Request, Response } from "express";
 import cors from "cors";
 import helmet from "helmet";
+import authRouter from "./routers/v1/auth.routes";
 
 const app = express();
 
@@ -14,6 +15,8 @@ app.use(cors());
 // Request parsing
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
+app.use("/api/v1/auth", authRouter);
 
 // Health check
 app.get("/health", (_req: Request, res: Response) => {
