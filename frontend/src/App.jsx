@@ -9,6 +9,7 @@ import IOTSimulator from "./pages/IOTSimulator";
 import DashboardPage from "./pages/DashboardPage";
 import ApiDocsPage from "./pages/ApiDocsPage";
 import MapPage from "./pages/MapPage";
+import NetworkPage from "./pages/NetworkPage";
 
 function App(){
   return (
@@ -27,6 +28,7 @@ function App(){
     <Route path="/docs" element={<ApiDocsPage />} />
 
     <Route path="/simulate" element={<IOTSimulator />} />
+    <Route path="/network" element={<NetworkPage />} />
   </Routes>
 
   </Layout>
