@@ -8,6 +8,7 @@ import SignupPage from "./pages/SignupPage"
 import IOTSimulator from "./pages/IOTSimulator";
 import DashboardPage from "./pages/DashboardPage";
 import ApiDocsPage from "./pages/ApiDocsPage";
+import MapPage from "./pages/MapPage";
 
 function App(){
   return (
@@ -15,11 +16,16 @@ function App(){
   <Routes>
     <Route path="/" element={<HomePage />} />
       <Route path="/dashboard" element={<DashboardPage />} />
-    <Route path="/about" element={<AboutPage />} />
-    <Route path="/contact" element={<ContactPage/>} />
-    <Route path="/docs" element={<ApiDocsPage />} />
+       <Route path="/map" element={<MapPage />} />
+
   <Route path="/login" element={<LoginPage/>} />
   <Route path="/signup" element={<SignupPage/>} />
+    <Route path="/about" element={<AboutPage />} />
+
+
+    <Route path="/contact" element={<ContactPage/>} />
+    <Route path="/docs" element={<ApiDocsPage />} />
+
     <Route path="/simulate" element={<IOTSimulator />} />
   </Routes>
 
