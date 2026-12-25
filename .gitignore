@@ -158,3 +158,12 @@ vite.config.ts.timestamp-*
 
 # Local dashboard demo data
 frontend/public/dashboard.mock.json
+
+.anchor
+.DS_Store
+target
+**/*.rs.bk
+node_modules
+test-ledger
+.yarn
+.surfpool
