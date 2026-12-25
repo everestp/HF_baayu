@@ -1,7 +1,6 @@
 import {
   LayoutGrid,
   Activity,
-  Map as MapIcon,
   Coins,
   KeyRound,
   BookOpen,
@@ -17,7 +16,6 @@ export const NAV_GROUPS = [
     items: [
       { to: '/', label: 'Overview', icon: LayoutGrid, end: true },
       { to: '/dashboard', label: 'Live Dashboard', icon: Activity },
-      { to: '/map', label: 'Network Map', icon: MapIcon },
     ],
   },
   {
@@ -34,7 +32,7 @@ export const NAV_GROUPS = [
   {
     label: 'Company',
     items: [
-      { to: '/product', label: 'Devices', icon: Cpu, aliases: ['/network'] },
+      { to: '/product', label: 'Devices', icon: Cpu },
       { to: '/about', label: 'About', icon: Info },
       { to: '/contact', label: 'Contact', icon: Mail },
     ],
@@ -45,19 +43,16 @@ export const NAV_GROUPS = [
 export const MOBILE_TABS = [
   { to: '/', label: 'Overview', icon: LayoutGrid, end: true },
   { to: '/dashboard', label: 'Live', icon: Activity },
-  { to: '/map', label: 'Map', icon: MapIcon },
   { to: '/tokenization', label: 'Rewards', icon: Coins },
 ]
 
 export const ROUTE_META = {
   '/': { section: 'Network', title: 'Overview' },
   '/dashboard': { section: 'Network', title: 'Live Dashboard' },
-  '/map': { section: 'Network', title: 'Network Map' },
   '/tokenization': { section: 'Operator', title: 'Node & Rewards' },
   '/api-keys': { section: 'Operator', title: 'API Keys' },
   '/docs': { section: 'Developers', title: 'API Docs' },
   '/product': { section: 'Company', title: 'Devices' },
-  '/network': { section: 'Company', title: 'Devices' },
   '/about': { section: 'Company', title: 'About' },
   '/contact': { section: 'Company', title: 'Contact' },
   '/login': { section: 'Operator', title: 'Log in' },

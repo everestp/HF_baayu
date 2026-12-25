@@ -12,13 +12,32 @@ import {
 } from '@solana/spl-token'
 import BN from 'bn.js'
 import { getTreasuryPDA, toBaseUnits } from '../solana/program/baayu.method'
-import { purchaseCredits } from '../api/apiKey.api'
 import { useProgram } from '../hooks/useProgram'
 import { BRAND_SHORT, TOKEN_SYMBOL } from '../lib/brand'
 import styles from './ApiDocsPage.module.css'
 
 // ─── CONFIG ────────────────────────────────────────────────────────────────────
-const API_BASE    = 'https://api.baayunetwork.xyz/api/v1'
+const API_BASE = (import.meta.env.VITE_PUBLIC_API_URL || 'https://baayu-server-working.onrender.com/api/v1').replace(/\/$/, '')
+
+async function purchaseCredits(authToken, { amount }) {
+  if (!amount) throw new Error('This plan is not available for purchase')
+
+  const response = await fetch(`${API_BASE}/api-key/purchase`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      ...(authToken ? { Authorization: `Bearer ${authToken}` } : {}),
+    },
+    body: JSON.stringify({ amount }),
+  })
+
+  const data = await response.json().catch(() => null)
+  if (!response.ok) {
+    throw new Error(data?.message || data?.error || `Credit purchase failed (${response.status})`)
+  }
+
+  return data?.data || data
+}
 const BYU_MINT = new PublicKey('soQUnxjoEMCMxBroyS4AvrtVn2JCtPZnR3N53NA5AvU')
 
 // ─── STATIC DATA ───────────────────────────────────────────────────────────────
